@@ -27,17 +27,16 @@ export component AppWindow inherits Window {
     in-out property <string> file_path: "";
     in-out property <bool> is_working2: false;
     in-out property <bool> is_success2: false;
-    in-out property <bool> is_error2: false;
-    in-out property <string> error_details2: "";
+    in-out property <float> progress: 0;
 
     //events for downloader
     changed is_error => {t1.is_error = is_error}
     changed is_success => {t1.is_success = is_success}
     changed is_working => {t1.is_working = is_working}
 
-    changed is_error2 => {t2.is_error = is_error2}
-    changed is_success2 => {t2.is_success = is_success2}
-    changed is_working2 => {t2.is_working = is_working2}
+    // changed is_success2 => {t2.is_success = is_success2}
+    // changed is_working2 => {t2.is_working = is_working2}
+    // changed progress => {t2.progress = progress}
 
     //events for converter
     picked_audio => {t2.picked_audio();}
@@ -58,9 +57,13 @@ export component AppWindow inherits Window {
         Tab {
             title: "Преобразование";
             t2 := ConverterTab {
-                convert(opt,url) => {root.convert(opt,url)}
                 file_path <=> root.file_path;
+                progress <=> root.progress;
+                is_working <=> root.is_working2;
+                is_success <=> root.is_success2;
+
                 pick_file() => {root.pick_file()}
+                convert(opt,url) => {root.convert(opt,url)}
             }
         }
         Tab {

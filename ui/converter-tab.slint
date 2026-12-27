@@ -26,11 +26,9 @@ export component ConverterTab inherits Rectangle {
     property <[string]> ignored_streams: ["Нет", "Видео", "Аудио" ];
     property <[string]> measurements: ["K", "M"];
     
-
+    in-out property <float> progress;
     in-out property <bool> is_success: false;
     in-out property <bool> is_working: false;
-    in-out property <bool> is_error: false;
-    in-out property <string> error_details: "";
     in-out property <string> file_path: "";
 
     callback convert(ConvertOptions,string);
@@ -127,6 +125,7 @@ export component ConverterTab inherits Rectangle {
         ProgressIndicator {
             visible: is_working;
             indeterminate: true;
+            progress: root.progress;
         }
         Image {
             visible: is_success;
